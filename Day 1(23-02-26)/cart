@@ -1,0 +1,29 @@
+  Cart validation before checkout
+  1) check the cart is empty or not
+  2) If empty go to products page and select the product and give add to cart
+  3) If product already exist in the cart ,
+     check the quantity of the product <= inventory and >=1.
+  4) If quantity > inventory ,decrease the quantity 
+  5) then check the product price == catalog
+
+_________________________________________________________________________________
+  ValidationError=[]
+  IF cartproduct == 0 OR cartproduct <0
+  THEN  {add ValidationError[]:" Your cart is empty ,shop something"}
+  END IF
+  FOREACH cartproduct IN cart 
+
+  IF productquantity <=0 THEN {add ValidationError[]:"Increase the product quantity"} 
+  END IF
+
+  IF productquantity > inventory
+  THEN {add ValidationError[]:"Stock not available"}
+  END IF
+ 
+   IF productprice != catalogprice THEN {add ValidationError[]:"Price mismatch"}
+   END IF
+   END FOREACH
+  IF ValidationError == empty 
+  THEN DISPLAY {"Proceed to checkout"}
+  ELSE RETURN ValidationError[]
+    
