@@ -1,0 +1,28 @@
+cartItems =5
+stock=10
+timer = 10minutes
+
+if cartItems==0
+
+then display{"purchase items"}
+
+
+else if cartItems>stock
+then display{errorMessage: "stock insufficient,decrease the stock"}
+
+else if cartItems>0 and cartItems<=stock
+then 
+stock=stock-cartItems
+ display{"Items Reserved"}
+
+startTime=currentTime
+expiryTime=startTime+timer
+
+if currentTime>expiryTime
+then {errorMessage:"Time exceed,checkout cancelled"}
+stock=stock+cartItems
+display {"Items restocked"}
+else
+display{"Proceed to checkout"}
+end if
+end if

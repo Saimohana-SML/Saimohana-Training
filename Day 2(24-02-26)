@@ -1,0 +1,33 @@
+LIST OF SESSIONS FOR A DAY 
+SESSION START - (0-1439)
+SESSION END -(0-1439)
+_________________________________________________________________________________
+
+
+
+sessions[]
+startTime=0
+endTime=1439
+sessionCount=0
+total =0
+
+if sessions[]==empty
+then display {errorMessage:"Sessions not available"}
+stop
+end if
+
+for i=0 to length(sessions)-1
+
+if sessions.startTime>=startTime And sessions.endTime<=endTime
+    then
+ if i>0 And
+     sessions[i].startTime < sessions[i-1].endTime
+    then display{errorMessage:"Overlapping sessions"}
+ end if
+total =total+(session.endTime-sessions[i].startTime)
+    sessionCount++
+else
+    display{errorMessage: "Invalid session time"}
+
+    END IF
+end for
